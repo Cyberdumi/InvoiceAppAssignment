@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int       @id @default(autoincrement())
+  email    String    @unique
+  password String
+  name     String
+  invoices Invoice[]
+
+  @@map("users")
+}
+
+model Invoice {
+  id          Int      @id @default(autoincrement())
+  vendorName  String   @map("vendor_name")
+  amount      Float
+  dueDate     DateTime @map("due_date")
+  description String
+  paid        Boolean  @default(false)
+  userId      Int      @map("user_id")
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("invoices")
+}
