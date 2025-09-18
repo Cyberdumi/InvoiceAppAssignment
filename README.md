@@ -55,6 +55,7 @@ npm install
 ```env
 DATABASE_URL="postgresql://user:password@localhost:5432/invoicedb?schema=public"
 JWT_SECRET="your-super-secret-key"
+JWT_EXPIRES_IN="1d"
 ```
 
 ```bash
