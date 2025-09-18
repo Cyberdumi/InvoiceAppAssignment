@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-gradient: linear-gradient(180deg,#f3f4ff,#e6f0ff);
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-gray-50 font-sans text-gray-800 }
+
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; background: var(--sidebar-gradient); padding: 24px; border-radius: 16px 0 0 16px; }
+.main { flex: 1; padding: 28px; }
+.container-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 18px rgba(16,24,40,0.06); }
+.topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom: 18px; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; }
+
+.modal-backdrop { position: fixed; inset:0; background: rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; }
+.modal { background:white; border-radius: 12px; padding: 20px; width: 90%; max-width: 720px; }
